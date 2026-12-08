@@ -1,10 +1,21 @@
 stages:
   - test
+  - deploy
 
 check:
   stage: test
   image: alpine:3.20
   script:
     - test -f Dockerfile
-    - 'grep -q "Версія" site/index.html'
-    - 'echo "Перевірку пройдено"'
+    - grep -q "<h1>" site/index.html
+    - echo "Перевірку пройдено"
+
+deploy:
+  stage: deploy
+  image: docker:27
+  tags:
+    - docker
+  script:
+    - docker build -t web-ci:gitlab .
+    - docker rm -f web-live-gitlab || true
+    - docker run -d --name web-live-gitlab --restart unless-stopped -p 8800:80 web-ci:gitlab
