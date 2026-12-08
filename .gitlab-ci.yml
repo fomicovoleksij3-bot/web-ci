@@ -14,6 +14,7 @@ deploy:
   stage: deploy
   image: docker:27
   script:
+    - docker info
     - docker build -t web-ci:gitlab .
     - docker rm -f web-live-gitlab || true
     - docker run -d --name web-live-gitlab --restart unless-stopped -p 8800:80 web-ci:gitlab
