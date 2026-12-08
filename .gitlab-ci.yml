@@ -6,5 +6,5 @@ check:
   image: alpine:3.20
   script:
     - test -f Dockerfile
-    - grep -q "Версія" site/index.html
-    - echo "Перевірку пройдено"
+    - 'grep -q "Версія" site/index.html'
+    - 'echo "Перевірку пройдено"'
