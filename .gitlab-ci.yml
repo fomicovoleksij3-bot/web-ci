@@ -13,8 +13,6 @@ check:
 deploy:
   stage: deploy
   image: docker:27
-  tags:
-    - docker
   script:
     - docker build -t web-ci:gitlab .
     - docker rm -f web-live-gitlab || true
